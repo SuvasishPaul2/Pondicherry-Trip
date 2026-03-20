@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pondicherry — 4 Days of Wonder</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sand: #f5ede0;
+    --cream: #fdf7ef;
+    --teal: #1a5c5a;
+    --teal-light: #2d8a87;
+    --terracotta: #c4603a;
+    --gold: #c9a84c;
+    --ink: #1c1a17;
+    --mist: #e8ddd0;
+    --sage: #7a9e8e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0d3b39 0%, #1a5c5a 40%, #2d8a87 70%, #c4603a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(196,96,58,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 20%, rgba(201,168,76,0.15) 0%, transparent 60%);
+  }
+
+  .hero-waves {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 110px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 0.92;
+    letter-spacing: -2px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    margin-top: 20px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-dates {
+    margin-top: 36px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .date-chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+
+  /* ── BEACH MARQUEE ── */
+  .beach-bar {
+    background: var(--terracotta);
+    overflow: hidden;
+    padding: 14px 0;
+    white-space: nowrap;
+  }
+
+  .beach-scroll {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+  }
+
+  .beach-item {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.9);
+    padding: 0 40px;
+  }
+
+  .beach-item::before {
+    content: '✦';
+    margin-right: 40px;
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  /* ── SECTION LAYOUT ── */
+  .section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── DAY CARDS ── */
+  .day-header {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 40px;
+  }
+
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--mist);
+    letter-spacing: -4px;
+    user-select: none;
+  }
+
+  .day-meta {
+    padding-top: 8px;
+  }
+
+  .day-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .day-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--sage);
+    margin-top: 6px;
+  }
+
+  /* ── ACTIVITY GRID ── */
+  .activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .activity-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+
+  .activity-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+
+  .card-accent {
+    height: 5px;
+    width: 100%;
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #7a7067;
+  }
+
+  .card-time {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    background: rgba(196,96,58,0.08);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  /* ── DIVIDER ── */
+  .day-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--mist) 30%, var(--mist) 70%, transparent);
+    margin: 20px 0 60px;
+  }
+
+  /* ── BEACH SECTION ── */
+  .beaches-section {
+    background: var(--teal);
+    padding: 80px 24px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .beaches-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 0; right: 0;
+    height: 120px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 0%);
+  }
+
+  .beaches-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .beaches-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .beaches-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+
+  .beaches-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .beach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .beach-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: background 0.3s ease, transform 0.3s ease;
+    cursor: default;
+  }
+
+  .beach-card:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-3px);
+  }
+
+  .beach-wave {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+
+  .beach-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .beach-vibe {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* ── TIPS BAR ── */
+  .tips-bar {
+    background: var(--sand);
+    padding: 48px 24px;
+  }
+
+  .tips-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .tips-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 24px;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .tip {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .tip-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .tip-text {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #5a4f44;
+  }
+
+  .tip-text strong {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+    font-size: 14px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 32px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  footer span {
+    color: var(--gold);
+  }
+
+  /* ── COLORS PER DAY ── */
+  .d1 { background: linear-gradient(90deg, var(--teal), var(--teal-light)); }
+  .d2 { background: linear-gradient(90deg, var(--terracotta), #e07a50); }
+  .d3 { background: linear-gradient(90deg, #7a5c9e, #a07abf); }
+  .d4 { background: linear-gradient(90deg, var(--gold), #e0c070); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── HIGHLIGHT PILL ── */
+  .highlight-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sand);
+    border: 1px solid var(--mist);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal);
+    margin: 4px 4px 0 0;
+  }
+
+  .day-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #8a7e72;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">✦ Your Escape to the Coromandel Coast ✦</div>
+  <h1 class="hero-title">Pondi<em>cherry</em></h1>
+  <p class="hero-subtitle">Four Days · French Shores · Ancient Temples · Living Forest</p>
+  <div class="hero-dates">
+    <div class="date-chip">Mar 21 — Day 1</div>
+    <div class="date-chip">Mar 22 — Day 2</div>
+    <div class="date-chip">Mar 23 — Day 3</div>
+    <div class="date-chip">Mar 24 — Day 4</div>
+  </div>
+  <div class="hero-waves"></div>
+</section>
+
+<!-- BEACH MARQUEE -->
+<div class="beach-bar">
+  <div class="beach-scroll">
+    <span class="beach-item">Eden Beach</span>
+    <span class="beach-item">Paradise Beach</span>
+    <span class="beach-item">Rock Beach</span>
+    <span class="beach-item">Sand Dunes Beach</span>
+    <span class="beach-item">Serenity Beach</span>
+    <span class="beach-item">Eden Beach</span>
+    <span class="beach-item">Paradise Beach</span>
+    <span class="beach-item">Rock Beach</span>
+    <span class="beach-item">Sand Dunes Beach</span>
+    <span class="beach-item">Serenity Beach</span>
+  </div>
+</div>
+
+<!-- DAY 1 -->
+<div class="section fade-in">
+  <div class="day-header">
+    <div class="day-number">01</div>
+    <div class="day-meta">
+      <div class="day-label">Day One · March 21st</div>
+      <div class="day-title">Markets, Tides & Waterfalls</div>
+      <div class="day-date">Arriving into Pondicherry's local heartbeat</div>
+    </div>
+  </div>
+  <p class="day-note">"Begin where locals begin — with colour, chaos and the sea."</p>
+  <div class="activity-grid">
+    <div class="activity-card">
+      <div class="card-accent d1"></div>
+      <div class="card-body">
+        <div class="card-icon">🛒</div>
+        <div class="card-title">Local Market</div>
+        <div class="card-desc">Dive into the vibrant chaos of Pondicherry's local bazaar — spices, flowers, fresh produce, and the soul of the city on full display.</div>
+        <span class="card-time">⏰ Morning</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d1"></div>
+      <div class="card-body">
+        <div class="card-icon">🏖️</div>
+        <div class="card-title">Local Beaches</div>
+        <div class="card-desc">Stroll along the promenade, let the Bay of Bengal wash over your feet, and watch fishing boats drift past in the golden hour.</div>
+        <span class="card-time">⏰ Afternoon</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d1"></div>
+      <div class="card-body">
+        <div class="card-icon">💧</div>
+        <div class="card-title">Dhurandhar 2</div>
+        <div class="card-desc">A hidden cascade tucked in greenery — the perfect evening retreat where the roar of falling water drowns out the world.</div>
+        <span class="card-time">⏰ Evening</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="day-divider" />
+
+<!-- DAY 2 -->
+<div class="section fade-in">
+  <div class="day-header">
+    <div class="day-number">02</div>
+    <div class="day-meta">
+      <div class="day-label">Day Two · March 22nd</div>
+      <div class="day-title">White Town & Sacred Spaces</div>
+      <div class="day-date">Through French lanes, churches & the Ashram's stillness</div>
+    </div>
+  </div>
+  <p class="day-note">"Where cobblestone streets whisper stories of a colonial past."</p>
+  <div class="activity-grid">
+    <div class="activity-card">
+      <div class="card-accent d2"></div>
+      <div class="card-body">
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">French Colony / White Town</div>
+        <div class="card-desc">Wander bougainvillea-draped mustard-yellow walls, art galleries and cafés in Pondicherry's iconic French Quarter — a town within a town.</div>
+        <span class="card-time">⏰ Morning</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d2"></div>
+      <div class="card-body">
+        <div class="card-icon">🕌</div>
+        <div class="card-title">Heritage Town Walk</div>
+        <div class="card-desc">Follow the heritage trail — old Raj mansions, Tamil quarter streets, grand colonial architecture and the iconic stone lighthouse.</div>
+        <span class="card-time">⏰ Late Morning</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d2"></div>
+      <div class="card-body">
+        <div class="card-icon">🙏</div>
+        <div class="card-title">Sri Aurobindo Ashram</div>
+        <div class="card-desc">Step into the profound silence of this spiritual haven. Meditate at the Samadhi of Sri Aurobindo and The Mother, set amidst a fragrant flower-filled courtyard.</div>
+        <span class="card-time">⏰ Afternoon · Open 8–11:30am, 2–6pm</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d2"></div>
+      <div class="card-body">
+        <div class="card-icon">⛪</div>
+        <div class="card-title">Churches & Old Lighthouse</div>
+        <div class="card-desc">Visit Immaculate Conception Cathedral and the Eglise de Notre Dame des Anges, then head to the Old Lighthouse for sweeping sea views.</div>
+        <span class="card-time">⏰ Evening</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d2"></div>
+      <div class="card-body">
+        <div class="card-icon">🌊</div>
+        <div class="card-title">Promenade Beaches</div>
+        <div class="card-desc">End the day with a sunset walk along Rock Beach, watching the sky turn amber over the Bay of Bengal.</div>
+        <span class="card-time">⏰ Sunset</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="day-divider" />
+
+<!-- DAY 3 -->
+<div class="section fade-in">
+  <div class="day-header">
+    <div class="day-number">03</div>
+    <div class="day-meta">
+      <div class="day-label">Day Three · March 23rd</div>
+      <div class="day-title">The Cosmic Dancer & Paradise Found</div>
+      <div class="day-date">Ancient temple grandeur meets a hidden island beach</div>
+    </div>
+  </div>
+  <p class="day-note">"A day of devotion, discovery, and desert-island solitude."</p>
+  <div class="activity-grid">
+    <div class="activity-card">
+      <div class="card-accent d3"></div>
+      <div class="card-body">
+        <div class="card-icon">🕉️</div>
+        <div class="card-title">Nataraja Temple, Chidambaram</div>
+        <div class="card-desc">One of the most sacred Shiva temples in India — a living architectural masterpiece over 1,000 years old with intricate carvings of all 108 Bharatanatyam poses.</div>
+        <span class="card-time">⏰ Morning · 6am–12pm</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d3"></div>
+      <div class="card-body">
+        <div class="card-icon">⛵</div>
+        <div class="card-title">Paradise Beach</div>
+        <div class="card-desc">Accessible only by a scenic backwater boat ride from Chunnambar Boat House — a pristine, secluded shore that genuinely lives up to its name. Bring your swimwear.</div>
+        <span class="card-time">⏰ Afternoon · Boat: ₹350 return</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <span class="highlight-pill">🌊 Beach of the Day: Paradise Beach</span>
+    <span class="highlight-pill">⏱ 15 min boat ride each way</span>
+    <span class="highlight-pill">🚌 60 km from Pondicherry</span>
+  </div>
+</div>
+
+<hr class="day-divider" />
+
+<!-- DAY 4 -->
+<div class="section fade-in">
+  <div class="day-header">
+    <div class="day-number">04</div>
+    <div class="day-meta">
+      <div class="day-label">Day Four · March 24th</div>
+      <div class="day-title">Mangroves, Forest & the Golden Sphere</div>
+      <div class="day-date">From floating tunnels of green to a utopian city of tomorrow</div>
+    </div>
+  </div>
+  <p class="day-note">"The earth breathes here — slowly, deeply, and with intention."</p>
+  <div class="activity-grid">
+    <div class="activity-card">
+      <div class="card-accent d4"></div>
+      <div class="card-body">
+        <div class="card-icon">🛶</div>
+        <div class="card-title">Pichavaram Mangrove Boating</div>
+        <div class="card-desc">Glide through the world's second-largest mangrove forest — a labyrinth of emerald channels, arching roots, and birdcall. Book early for the best experience.</div>
+        <span class="card-time">⏰ 6am – 12pm · Book in advance</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d4"></div>
+      <div class="card-body">
+        <div class="card-icon">🌱</div>
+        <div class="card-title">Sadhana Forest, Auroville</div>
+        <div class="card-desc">A remarkable reforestation project in the heart of Auroville — a volunteer community restoring dry tropical forests. Walk through regenerating jungle with a guide.</div>
+        <span class="card-time">⏰ Afternoon</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d4"></div>
+      <div class="card-body">
+        <div class="card-icon">🎵</div>
+        <div class="card-title">Svaram Musical Instruments</div>
+        <div class="card-desc">Auroville's extraordinary instrument workshop — a place where sound, craftsmanship and consciousness converge. Hear instruments you've never seen before.</div>
+        <span class="card-time">⏰ Afternoon</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="card-accent d4"></div>
+      <div class="card-body">
+        <div class="card-icon">🔮</div>
+        <div class="card-title">Matrimandir</div>
+        <div class="card-desc">The soul of Auroville — a giant golden geodesic sphere rising from the forest. Visit the outer gardens and inner chamber for a deeply meditative close to your journey.</div>
+        <span class="card-time">⏰ Evening · Pre-registration needed</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <span class="highlight-pill">⚠️ Matrimandir requires advance pass</span>
+    <span class="highlight-pill">🌡️ Start early — March heat is intense</span>
+  </div>
+</div>
+
+<!-- BEACHES SECTION -->
+<section class="beaches-section">
+  <div class="beaches-inner">
+    <div class="beaches-label">✦ Shore Guide</div>
+    <h2 class="beaches-title">Five <em>Beaches</em><br/>Worth Your Feet</h2>
+    <div class="beach-grid">
+      <div class="beach-card">
+        <div class="beach-wave">🌅</div>
+        <div class="beach-name">Eden Beach</div>
+        <div class="beach-vibe">Quiet & sunlit — a gentle stretch for early risers</div>
+      </div>
+      <div class="beach-card">
+        <div class="beach-wave">⛵</div>
+        <div class="beach-name">Paradise Beach</div>
+        <div class="beach-vibe">Island-access only — the most secluded of them all</div>
+      </div>
+      <div class="beach-card">
+        <div class="beach-wave">🪨</div>
+        <div class="beach-name">Rock Beach</div>
+        <div class="beach-vibe">The promenade classic — sunsets & evening walks</div>
+      </div>
+      <div class="beach-card">
+        <div class="beach-wave">🏜️</div>
+        <div class="beach-name">Sand Dunes</div>
+        <div class="beach-vibe">Wind-sculpted dunes meet crashing surf</div>
+      </div>
+      <div class="beach-card">
+        <div class="beach-wave">🕊️</div>
+        <div class="beach-name">Serenity Beach</div>
+        <div class="beach-vibe">Auroville's surf beach — calm, conscious, free</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-bar">
+  <div class="tips-inner">
+    <div class="tips-label">✦ Travel Notes</div>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-icon">🌡️</div>
+        <div class="tip-text"><strong>Beat the Heat</strong>Start all outdoor activities before 9am. March in Tamil Nadu is intensely hot by midday.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🛺</div>
+        <div class="tip-text"><strong>Getting Around</strong>Rent a scooter or cycle for White Town. Hire an auto for day trips to Chidambaram & Pichavaram.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🎟️</div>
+        <div class="tip-text"><strong>Matrimandir Pass</strong>Register online at auroville.org at least 1 day in advance. Passes fill up fast on weekends.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">👗</div>
+        <div class="tip-text"><strong>Temple Dress Code</strong>Carry a cotton shawl/stole for temples. Remove footwear at temple entrances.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🐦</div>
+        <div class="tip-text"><strong>Pichavaram Tip</strong>Go for the morning slot — the light through the mangroves is magical and it's cooler.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🪷</div>
+        <div class="tip-text"><strong>Ashram Etiquette</strong>Silence is sacred. Phones off, shoes outside, and soak in the extraordinary peace of the Samadhi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>✦ PONDICHERRY</span> &nbsp;·&nbsp; March 21–24, 2026 &nbsp;·&nbsp; <span>Bon Voyage</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
